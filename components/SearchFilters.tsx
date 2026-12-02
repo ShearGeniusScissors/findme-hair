@@ -160,7 +160,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
           </button>
 
           {/* Search button */}
-          <button type="submit" className="btn-gold !py-2 !px-5 text-xs flex-shrink-0 max-sm:min-h-11 max-sm:hidden">
+          <button type="submit" className="btn-gold !py-2 !px-5 text-xs flex-shrink-0 max-sm:min-h-11 max-sm:!hidden">
             Search
           </button>
         </form>
