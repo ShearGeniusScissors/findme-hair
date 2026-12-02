@@ -379,7 +379,7 @@ function Feature({ title, description, link }: { title: string; description: str
       <h3 className="font-semibold text-[var(--color-ink)]">{title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-light)]">{description}</p>
       {link && (
-        <a href={link.href} target="_blank" rel="noopener" className="mt-2 inline-block text-xs text-[var(--color-gold-dark)] hover:text-[var(--color-gold)]">
+        <a href={link.href} target="_blank" rel="noopener" className="mt-2 inline-block text-xs text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
           {link.text} &rarr;
         </a>
       )}

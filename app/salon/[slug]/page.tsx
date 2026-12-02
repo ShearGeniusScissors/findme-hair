@@ -469,6 +469,29 @@ export default async function BusinessProfilePage({
     return specs.length > 0 ? specs : null;
   })();
 
+  // Zero-photo owner box (shown above the profile on larger screens, below the actions on phones).
+  const photoClaimBox = (
+    <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-warm)] px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex items-center gap-3">
+        <svg className="h-8 w-8 flex-shrink-0 text-[var(--color-gold-dark)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+        </svg>
+        <p className="text-sm text-[var(--color-ink-light)]">
+          Photos are managed by the salon.{' '}
+          <span className="font-medium text-[var(--color-ink)]">Own {business.name}?</span>{' '}
+          Add yours free.
+        </p>
+      </div>
+      <Link
+        href={`/claim?slug=${business.slug}`}
+        className="btn-outline text-sm whitespace-nowrap"
+      >
+        Add photos free
+      </Link>
+    </div>
+  );
+
   return (
     <main className="min-h-screen bg-[var(--color-surface)]" data-track-business={business.id}>
       <EngagementTracker businessId={business.id} />
@@ -582,27 +605,9 @@ export default async function BusinessProfilePage({
         /* Zero-photo claim-bait empty state — photos are listing inventory;
            the gap itself is the pitch. Black/gold, kept slim so 13k+
            photo-less profiles don't feel broken. */
-        <div className="bg-[var(--color-white)]">
+        <div className="bg-[var(--color-white)] max-sm:hidden">
           <div className="mx-auto max-w-6xl px-6 py-4">
-            <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-warm)] px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3">
-                <svg className="h-8 w-8 flex-shrink-0 text-[var(--color-gold-dark)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
-                </svg>
-                <p className="text-sm text-[var(--color-ink-light)]">
-                  Photos are managed by the salon.{' '}
-                  <span className="font-medium text-[var(--color-ink)]">Own {business.name}?</span>{' '}
-                  Add yours free.
-                </p>
-              </div>
-              <Link
-                href={`/claim?slug=${business.slug}`}
-                className="btn-outline text-sm whitespace-nowrap"
-              >
-                Add photos free
-              </Link>
-            </div>
+            {photoClaimBox}
           </div>
         </div>
       )}
@@ -714,6 +719,9 @@ export default async function BusinessProfilePage({
                   : 'Calls go straight to the salon.'}
               </p>
             )}
+
+            {/* Phones: the photo owner box sits below the call / website / directions buttons. */}
+            {photos.length === 0 && <div className="mt-6 sm:hidden">{photoClaimBox}</div>}
 
             {/* Divider */}
             <div className="my-10 h-px bg-[var(--color-border)]" />

@@ -130,7 +130,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
         {/* ─── Main search row ────────────────────── */}
         <form onSubmit={onSearch} className="flex items-center gap-3 max-sm:flex-wrap">
           {/* Search input */}
-          <div className="flex min-w-0 flex-1 items-center bg-[var(--color-white)] border border-[var(--color-border)] rounded-lg px-3 py-2 focus-within:border-[var(--color-gold)] transition-colors max-sm:min-h-11 max-sm:basis-full max-sm:py-0">
+          <div className="flex min-w-0 flex-1 items-center bg-[var(--color-white)] border border-[var(--color-border)] rounded-lg px-3 py-2 focus-within:border-[var(--color-gold)] transition-colors max-sm:min-h-11 max-sm:basis-full max-sm:py-0 max-sm:hidden">
             <svg className="w-4 h-4 text-[var(--color-ink-muted)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
             </svg>
@@ -160,7 +160,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
           </button>
 
           {/* Search button */}
-          <button type="submit" className="btn-gold !py-2 !px-5 text-xs flex-shrink-0 max-sm:min-h-11">
+          <button type="submit" className="btn-gold !py-2 !px-5 text-xs flex-shrink-0 max-sm:min-h-11 max-sm:hidden">
             Search
           </button>
         </form>
@@ -220,7 +220,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
                   Rating
                 </label>
                 <div className="space-y-2">
-                  <label className="flex items-center gap-2 cursor-pointer">
+                  <label className="flex items-center gap-2 cursor-pointer max-sm:min-h-11">
                     <input
                       type="radio"
                       name="rating"
@@ -230,7 +230,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
                     />
                     <span className="text-sm text-[var(--color-ink)]">Any rating</span>
                   </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
+                  <label className="flex items-center gap-2 cursor-pointer max-sm:min-h-11">
                     <input
                       type="radio"
                       name="rating"
@@ -240,7 +240,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
                     />
                     <span className="text-sm text-[var(--color-ink)]">4+ stars</span>
                   </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
+                  <label className="flex items-center gap-2 cursor-pointer max-sm:min-h-11">
                     <input
                       type="radio"
                       name="rating"

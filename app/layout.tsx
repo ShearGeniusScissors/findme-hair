@@ -196,9 +196,9 @@ function SiteFooter() {
   return (
     <footer className="border-t border-[var(--color-border)] bg-[var(--color-white)]">
       <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-12 md:grid-cols-5">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-5 md:gap-12">
           {/* Brand */}
-          <div className="md:col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <BrandMark size="md" href={null} />
             <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]">
               Australia&rsquo;s hair salon &amp; barber directory.

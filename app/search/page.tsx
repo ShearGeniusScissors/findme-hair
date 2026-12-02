@@ -135,7 +135,7 @@ export default async function SearchPage({
         ],
       }} />
       {/* ─── Sticky MatrixSearch (compact) ─────────── */}
-      <div className="sticky top-16 z-30 border-b border-[var(--color-border)] bg-[var(--color-white)]">
+      <div className="z-30 border-b border-[var(--color-border)] bg-[var(--color-white)] sm:sticky sm:top-16">
         <div className="mx-auto max-w-7xl px-6 py-3">
           <MatrixSearch
             totalCount={totalCount}

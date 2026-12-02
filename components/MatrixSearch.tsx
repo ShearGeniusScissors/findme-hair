@@ -71,13 +71,17 @@ interface ChipProps {
   label: string;
   active: boolean;
   onClick: () => void;
+  expanded?: boolean;
+  controls?: string;
 }
 
-function Chip({ label, active, onClick }: ChipProps) {
+function Chip({ label, active, onClick, expanded, controls }: ChipProps) {
   return (
     <button
       type="button"
       onClick={onClick}
+      aria-expanded={expanded}
+      aria-controls={controls}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors max-sm:min-h-11 ${
         active
           ? 'border-[var(--color-ink)] bg-[var(--color-gold-light)] text-[var(--color-ink)]'
@@ -123,6 +127,11 @@ export default function MatrixSearch({ totalCount, variant = 'hero', initial }: 
   const [walkIns, setWalkIns] = useState(!!initial?.walk_ins);
   const [minRating4, setMinRating4] = useState(!!initial?.min_rating_4);
   const [claimedOnly, setClaimedOnly] = useState(!!initial?.claimed);
+  // Phones, compact (results page) only: Type / Service / Distance and the
+  // chips sit behind one toggle so the first result shows on the first screen.
+  const [showMore, setShowMore] = useState(false);
+  const moreCount = [type !== 'all', service !== '', distance !== '', openNow, minRating4].filter(Boolean).length;
+  const phoneHidden = compact && !showMore ? 'max-sm:hidden' : '';
 
   const hasAnyActive = useMemo(
     () =>
@@ -203,7 +212,7 @@ export default function MatrixSearch({ totalCount, variant = 'hero', initial }: 
 
       {/* Primary row */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.3fr_1fr_1fr_auto] lg:items-end">
-        <label className="flex flex-col gap-1.5">
+        <label className={`flex flex-col gap-1.5 ${phoneHidden}`}>
           {!compact && <FieldLabel>Type</FieldLabel>}
           <select
             className={selectBase}
@@ -232,7 +241,7 @@ export default function MatrixSearch({ totalCount, variant = 'hero', initial }: 
           />
         </label>
 
-        <label className="flex flex-col gap-1.5">
+        <label className={`flex flex-col gap-1.5 ${phoneHidden}`}>
           {!compact && <FieldLabel>Service</FieldLabel>}
           <select
             className={selectBase}
@@ -249,7 +258,7 @@ export default function MatrixSearch({ totalCount, variant = 'hero', initial }: 
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5">
+        <label className={`flex flex-col gap-1.5 ${phoneHidden}`}>
           {!compact && <FieldLabel>Distance</FieldLabel>}
           <select
             className={selectBase}
@@ -266,18 +275,31 @@ export default function MatrixSearch({ totalCount, variant = 'hero', initial }: 
           </select>
         </label>
 
-        <button type="submit" className={ctaClass}>
-          Show{' '}
-          <span className="text-[var(--color-gold)]">
-            {totalCount > 0 ? totalCount.toLocaleString('en-AU') : 'all'}
-          </span>{' '}
-          salons
-          <span aria-hidden>→</span>
-        </button>
+        <div className={compact ? 'flex flex-wrap gap-3 sm:contents' : 'contents'}>
+          {compact && (
+            <div className="flex flex-none items-center sm:hidden">
+              <Chip
+                label={`More options${moreCount > 0 ? ` (${moreCount})` : ''}`}
+                active={showMore}
+                onClick={() => setShowMore((v) => !v)}
+                expanded={showMore}
+                controls="matrix-more"
+              />
+            </div>
+          )}
+          <button type="submit" className={compact ? `${ctaClass} max-sm:flex-1 max-sm:px-4` : ctaClass}>
+            Show{' '}
+            <span className="text-[var(--color-gold)]">
+              {totalCount > 0 ? totalCount.toLocaleString('en-AU') : 'all'}
+            </span>{' '}
+            salons
+            <span aria-hidden>→</span>
+          </button>
+        </div>
       </div>
 
       {/* Refinement chips */}
-      <div className={`${compact ? 'mt-3' : 'mt-5'} flex flex-wrap items-center gap-2`}>
+      <div id={compact ? 'matrix-more' : undefined} className={`${compact ? 'mt-3' : 'mt-5'} flex flex-wrap items-center gap-2 ${phoneHidden}`}>
         <Chip label="Open now" active={openNow} onClick={() => setOpenNow((v) => !v)} />
         {/* "Walk-ins welcome" chip hidden 2026-11-02: walk-ins is a keyword match on
             salons' own websites, not verified. Re-enable once owners confirm it. */}
