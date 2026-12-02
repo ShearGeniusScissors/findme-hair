@@ -26,7 +26,7 @@ export default function ClaimBanner({
       </p>
       <Link
         href={`/claim?slug=${slug}`}
-        className="btn-gold mt-4 text-xs !py-2 !px-5"
+        className="btn-gold mt-4 text-xs !py-2 !px-5 max-sm:min-h-11"
       >
         Claim my free listing
       </Link>

@@ -105,7 +105,7 @@ export default function SearchResults({ initialBusinesses, totalCount, searchPar
                   <button
                     onClick={loadMore}
                     disabled={loading}
-                    className="btn-outline text-sm !py-2.5 !px-8"
+                    className="btn-outline text-sm !py-2.5 !px-8 max-sm:min-h-11"
                   >
                     {loading ? 'Loading\u2026' : 'Load more salons'}
                   </button>

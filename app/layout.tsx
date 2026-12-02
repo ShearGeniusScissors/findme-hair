@@ -172,7 +172,7 @@ function SiteHeader() {
         {/* Mobile nav trigger */}
         <Link
           href="/search"
-          className="md:hidden btn-gold text-xs !py-2 !px-4"
+          className="md:hidden btn-gold text-xs !py-2 !px-4 max-sm:min-h-11"
         >
           Search
         </Link>
@@ -209,12 +209,12 @@ function SiteFooter() {
           {/* Browse by state */}
           <div>
             <p className="text-editorial-overline mb-4">Browse by state</p>
-            <ul className="space-y-2">
+            <ul className="space-y-2 max-sm:space-y-0">
               {states.map((s) => (
                 <li key={s.code}>
                   <Link
                     href={`/${s.code}`}
-                    className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]"
+                    className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
                   >
                     {s.name}
                   </Link>
@@ -226,34 +226,34 @@ function SiteFooter() {
           {/* Directory */}
           <div>
             <p className="text-editorial-overline mb-4">Find a haircut</p>
-            <ul className="space-y-2">
+            <ul className="space-y-2 max-sm:space-y-0">
               <li>
-                <Link href="/hairdresser-near-me" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/hairdresser-near-me" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Hairdresser Near Me
                 </Link>
               </li>
               <li>
-                <Link href="/barber-near-me" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/barber-near-me" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Barber Near Me
                 </Link>
               </li>
               <li>
-                <Link href="/haircut-near-me" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/haircut-near-me" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Haircut Near Me
                 </Link>
               </li>
               <li>
-                <Link href="/search?type=hair_salon" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/search?type=hair_salon" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   All Hair Salons
                 </Link>
               </li>
               <li>
-                <Link href="/search?type=barber" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/search?type=barber" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   All Barber Shops
                 </Link>
               </li>
               <li>
-                <Link href="/for-salons" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/for-salons" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   For Salon Owners
                 </Link>
               </li>
@@ -263,39 +263,39 @@ function SiteFooter() {
           {/* Services */}
           <div>
             <p className="text-editorial-overline mb-4">Services</p>
-            <ul className="space-y-2">
+            <ul className="space-y-2 max-sm:space-y-0">
               <li>
-                <Link href="/services/mobile-hairdresser" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/services/mobile-hairdresser" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Mobile Hairdressers
                 </Link>
               </li>
               <li>
-                <Link href="/services/balayage-specialist" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/services/balayage-specialist" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Balayage Specialists
                 </Link>
               </li>
               <li>
-                <Link href="/services/curly-hair-specialist" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/services/curly-hair-specialist" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Curly Hair Specialists
                 </Link>
               </li>
               <li>
-                <Link href="/services/barber" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/services/barber" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Barber Shops
                 </Link>
               </li>
               <li>
-                <Link href="/services/bridal-hair" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/services/bridal-hair" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Bridal Hair
                 </Link>
               </li>
               <li>
-                <Link href="/services/hair-extensions" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/services/hair-extensions" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Hair Extensions
                 </Link>
               </li>
               <li>
-                <Link href="/services/mens-haircut" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/services/mens-haircut" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Men&rsquo;s Haircuts
                 </Link>
               </li>
@@ -305,49 +305,49 @@ function SiteFooter() {
           {/* About */}
           <div>
             <p className="text-editorial-overline mb-4">About</p>
-            <ul className="space-y-2">
+            <ul className="space-y-2 max-sm:space-y-0">
               <li>
-                <Link href="/about" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/about" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   About findme.hair
                 </Link>
               </li>
               <li>
-                <Link href="/trust" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/trust" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Trust &amp; Editorial Standards
                 </Link>
               </li>
               <li>
-                <Link href="/top-rated" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/top-rated" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Top Rated 2026
                 </Link>
               </li>
               <li>
-                <Link href="/stats" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/stats" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Industry Stats
                 </Link>
               </li>
               <li>
-                <Link href="/press" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/press" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Press &amp; Media
                 </Link>
               </li>
               <li>
-                <Link href="/directory" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/directory" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Full Directory Index
                 </Link>
               </li>
               <li>
-                <Link href="/claim" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/claim" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Claim Your Listing
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/blog" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Blog
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                <Link href="/contact" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Contact
                 </Link>
               </li>

@@ -130,7 +130,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
         {/* ─── Main search row ────────────────────── */}
         <form onSubmit={onSearch} className="flex items-center gap-3">
           {/* Search input */}
-          <div className="flex flex-1 items-center bg-[var(--color-white)] border border-[var(--color-border)] rounded-lg px-3 py-2 focus-within:border-[var(--color-gold)] transition-colors">
+          <div className="flex min-w-0 flex-1 items-center bg-[var(--color-white)] border border-[var(--color-border)] rounded-lg px-3 py-2 focus-within:border-[var(--color-gold)] transition-colors max-sm:min-h-11">
             <svg className="w-4 h-4 text-[var(--color-ink-muted)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
             </svg>
@@ -139,7 +139,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search suburb or salon..."
-              className="flex-1 bg-transparent text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:outline-none px-3 py-0.5"
+              className="min-w-0 flex-1 bg-transparent text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:outline-none px-3 py-0.5"
             />
           </div>
 
@@ -147,7 +147,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium border transition-colors ${
+            className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium border transition-colors max-sm:min-h-11 ${
               activeFilterCount > 0
                 ? 'border-[var(--color-gold)] bg-[var(--color-gold-light)] text-[var(--color-gold-dark)]'
                 : 'border-[var(--color-border)] text-[var(--color-ink-muted)] hover:border-[var(--color-ink-muted)]'
@@ -160,7 +160,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
           </button>
 
           {/* Search button */}
-          <button type="submit" className="btn-gold !py-2 !px-5 text-xs flex-shrink-0">
+          <button type="submit" className="btn-gold !py-2 !px-5 text-xs flex-shrink-0 max-sm:min-h-11">
             Search
           </button>
         </form>
@@ -172,7 +172,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
               <button
                 key={chip.key}
                 onClick={() => removeFilter(chip.key)}
-                className="inline-flex items-center gap-1 rounded-full bg-[var(--color-gold-light)] px-3 py-1 text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-gold)] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 rounded-full bg-[var(--color-gold-light)] px-3 py-1 text-xs font-medium max-sm:min-h-11 text-[var(--color-ink)] hover:bg-[var(--color-gold)] hover:text-white transition-colors"
               >
                 {chip.label}
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
@@ -182,7 +182,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
             ))}
             <button
               onClick={clearAll}
-              className="text-xs text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] font-medium"
+              className="text-xs text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] font-medium max-sm:min-h-11"
             >
               Clear all
             </button>
@@ -193,14 +193,14 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
         {open && (
           <div className="mt-4 pt-4 border-t border-[var(--color-border)]">
             {/* Type pills row */}
-            <div className="flex items-center gap-1.5 mb-5">
+            <div className="flex flex-wrap items-center gap-1.5 mb-5">
               <span className="text-xs font-semibold text-[var(--color-ink)] uppercase tracking-wider mr-2">Type</span>
               {TYPES.map((t) => (
                 <button
                   key={t.value}
                   type="button"
                   onClick={() => setType(t.value)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors max-sm:min-h-11 ${
                     type === t.value
                       ? 'bg-[var(--color-ink)] text-white'
                       : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] hover:bg-[var(--color-border)]'
@@ -262,7 +262,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
                   <select
                     value={state}
                     onChange={(e) => { setState(e.target.value); setRegion(''); setSuburb(''); }}
-                    className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-white)] px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-gold)] focus:outline-none"
+                    className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-white)] px-3 py-2 text-sm max-sm:min-h-11 text-[var(--color-ink)] focus:border-[var(--color-gold)] focus:outline-none"
                   >
                     <option value="">All states</option>
                     {STATES.map((s) => (
@@ -272,7 +272,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
                   <select
                     value={region}
                     onChange={(e) => { setRegion(e.target.value); setSuburb(''); }}
-                    className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-white)] px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-gold)] focus:outline-none"
+                    className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-white)] px-3 py-2 text-sm max-sm:min-h-11 text-[var(--color-ink)] focus:border-[var(--color-gold)] focus:outline-none"
                   >
                     <option value="">All regions</option>
                     {filteredRegions.map((r) => (
@@ -283,7 +283,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
                     <select
                       value={suburb}
                       onChange={(e) => setSuburb(e.target.value)}
-                      className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-white)] px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-gold)] focus:outline-none"
+                      className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-white)] px-3 py-2 text-sm max-sm:min-h-11 text-[var(--color-ink)] focus:border-[var(--color-gold)] focus:outline-none"
                     >
                       <option value="">All suburbs</option>
                       {suburbs.map((s) => (
@@ -300,14 +300,14 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
               <button
                 type="button"
                 onClick={clearAll}
-                className="text-xs font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
+                className="text-xs font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] max-sm:min-h-11"
               >
                 Clear all filters
               </button>
               <button
                 type="button"
                 onClick={() => { applyFilters(); setOpen(false); }}
-                className="btn-gold !py-2 !px-6 text-sm"
+                className="btn-gold !py-2 !px-6 text-sm max-sm:min-h-11"
               >
                 Show {totalCount.toLocaleString()} results
               </button>

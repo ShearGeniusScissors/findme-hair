@@ -554,15 +554,15 @@ export default async function BusinessProfilePage({
       <div className="bg-[var(--color-white)] border-b border-[var(--color-border)]">
         <div className="mx-auto max-w-6xl px-6 py-3">
           <nav className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--color-ink-muted)]">
-            <Link href="/" className="hover:text-[var(--color-gold-dark)]">Home</Link>
+            <Link href="/" className="hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Home</Link>
             <Chevron />
-            <Link href={`/${business.state.toLowerCase()}`} className="hover:text-[var(--color-gold-dark)]">
+            <Link href={`/${business.state.toLowerCase()}`} className="hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
               {stateName(business.state)}
             </Link>
             <Chevron />
             <Link
               href={suburbHubUrl}
-              className="hover:text-[var(--color-gold-dark)]"
+              className="hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
             >
               {business.suburb}
             </Link>
@@ -619,7 +619,7 @@ export default async function BusinessProfilePage({
               {business.top_rated_year != null && (
                 <Link
                   href="/top-rated"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--color-gold)] bg-white px-3 py-1 text-xs font-bold text-[var(--color-gold-dark)] hover:bg-[var(--color-gold-light)]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--color-gold)] bg-white px-3 py-1 text-xs font-bold text-[var(--color-gold-dark)] hover:bg-[var(--color-gold-light)] max-sm:min-h-11"
                   title={`Top 10% of Australian salons and barbers on findme.hair by Google rating, ${business.top_rated_year} — see how it's calculated`}
                 >
                   <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -873,7 +873,7 @@ export default async function BusinessProfilePage({
                       href={`https://www.google.com/maps/place/?q=place_id:${business.google_place_id}`}
                       target="_blank"
                       rel="nofollow noopener noreferrer"
-                      className="text-sm font-medium text-[var(--color-gold-dark)] hover:text-[var(--color-gold)]"
+                      className="text-sm font-medium text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
                     >
                       Read all reviews &rarr;
                     </a>
@@ -928,10 +928,10 @@ export default async function BusinessProfilePage({
                   <h2 className="text-xl text-[var(--color-ink)]" style={{ fontFamily: 'var(--font-serif)' }}>
                     Browse the area
                   </h2>
-                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                  <ul className="mt-4 grid gap-2 max-sm:gap-0 sm:grid-cols-2">
                     {links.map((l) => (
                       <li key={l.href}>
-                        <Link href={l.href} className="text-sm text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] font-medium">
+                        <Link href={l.href} className="text-sm text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] font-medium max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                           {l.label} →
                         </Link>
                       </li>
@@ -980,7 +980,7 @@ export default async function BusinessProfilePage({
                   </p>
                   <Link
                     href="/claim"
-                    className="mt-3 inline-flex items-center text-sm font-medium text-[var(--color-gold-dark)] hover:text-[var(--color-gold)]"
+                    className="mt-3 inline-flex items-center text-sm font-medium text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] max-sm:min-h-11"
                   >
                     Claim a listing →
                   </Link>
@@ -995,12 +995,12 @@ export default async function BusinessProfilePage({
                 <h2 className="text-xl text-[var(--color-ink)]" style={{ fontFamily: 'var(--font-serif)' }}>
                   More salons in {regionDisplayName || stateName(business.state)}
                 </h2>
-                <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 text-sm">
+                <ul className="mt-4 grid gap-x-6 gap-y-2 max-sm:gap-y-0 sm:grid-cols-2 text-sm">
                   {regionSiblings.map((s) => (
                     <li key={s.id} className="truncate">
                       <Link
                         href={`/salon/${s.slug}`}
-                        className="text-[var(--color-ink)] hover:text-[var(--color-gold-dark)]"
+                        className="text-[var(--color-ink)] hover:text-[var(--color-gold-dark)] max-sm:block max-sm:truncate max-sm:py-3"
                       >
                         <span className="font-medium">{s.name}</span>
                         <span className="text-[var(--color-ink-muted)]"> — {s.suburb}</span>
@@ -1028,7 +1028,7 @@ export default async function BusinessProfilePage({
                 </DetailRow>
                 {business.phone && (
                   <DetailRow label="Phone">
-                    <a href={`tel:${business.phone}`} className="text-[var(--color-gold-dark)] hover:text-[var(--color-gold)]" data-track="call" data-track-source="profile">
+                    <a href={`tel:${business.phone}`} className="text-[var(--color-gold-dark)] hover:text-[var(--color-gold)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" data-track="call" data-track-source="profile">
                       {business.phone}
                     </a>
                   </DetailRow>

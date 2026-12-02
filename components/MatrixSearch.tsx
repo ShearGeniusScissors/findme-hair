@@ -78,7 +78,7 @@ function Chip({ label, active, onClick }: ChipProps) {
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors max-sm:min-h-11 ${
         active
           ? 'border-[var(--color-ink)] bg-[var(--color-gold-light)] text-[var(--color-ink)]'
           : 'border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-ink-light)] hover:border-[var(--color-ink)] hover:text-[var(--color-ink)]'
@@ -162,7 +162,7 @@ export default function MatrixSearch({ totalCount, variant = 'hero', initial }: 
     router.push(`/search?${params.toString()}`);
   }
 
-  const fieldHeight = compact ? 'h-10' : 'h-12';
+  const fieldHeight = compact ? 'h-11 sm:h-10' : 'h-12';
   const selectBase = `${fieldHeight} w-full appearance-none rounded-lg border border-[var(--color-border)] bg-[var(--color-white)] pl-3.5 pr-9 text-sm text-[var(--color-ink)] transition-colors focus:border-[var(--color-gold)] focus:outline-none`;
   const inputBase = `${fieldHeight} w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-white)] px-3.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] transition-colors focus:border-[var(--color-gold)] focus:outline-none`;
   const ctaClass = `inline-flex ${fieldHeight} items-center justify-center gap-2 rounded-lg bg-[var(--color-ink)] px-6 text-sm font-semibold text-[var(--color-white)] transition-colors hover:bg-black`;
@@ -177,12 +177,12 @@ export default function MatrixSearch({ totalCount, variant = 'hero', initial }: 
 
   const containerClass = compact
     ? 'mx-auto w-full max-w-7xl rounded-xl border border-[var(--color-border)] bg-[var(--color-white)] p-3 shadow-sm sm:p-4'
-    : 'mx-auto w-full max-w-5xl rounded-2xl border border-[var(--color-border)] bg-[var(--color-white)] p-5 shadow-sm sm:p-7';
+    : 'mx-auto w-full max-w-5xl rounded-2xl border border-[var(--color-border)] bg-[var(--color-white)] p-4 shadow-sm sm:p-7';
 
   return (
     <form onSubmit={onSubmit} className={containerClass}>
       {!compact && (
-        <div className="mb-5 flex items-baseline justify-between gap-4">
+        <div className="mb-3 flex items-baseline justify-between gap-4 sm:mb-5">
           <h2
             className="text-xl text-[var(--color-ink)] sm:text-2xl"
             style={{ fontFamily: 'var(--font-serif)' }}
@@ -288,7 +288,7 @@ export default function MatrixSearch({ totalCount, variant = 'hero', initial }: 
           <button
             type="button"
             onClick={clearAll}
-            className="ml-auto text-xs font-medium text-[var(--color-gold-dark)] underline-offset-4 hover:underline"
+            className="ml-auto text-xs font-medium text-[var(--color-gold-dark)] underline-offset-4 hover:underline max-sm:min-h-11"
           >
             Clear all
           </button>

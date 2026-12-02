@@ -54,8 +54,8 @@ export default async function HomePage() {
       }} />
       {/* ─── Hero ─────────────────────────────────────────── */}
       <section className="relative bg-[var(--color-surface)]">
-        <div className="mx-auto max-w-6xl px-6 pt-16 pb-16 text-center sm:pt-24 sm:pb-20">
-          <p className="text-editorial-overline mb-5">
+        <div className="mx-auto max-w-6xl px-6 pt-8 pb-16 text-center sm:pt-24 sm:pb-20">
+          <p className="text-editorial-overline mb-3 sm:mb-5">
             Australia&rsquo;s Hair &amp; Barber Directory
           </p>
           <h1
@@ -65,12 +65,12 @@ export default async function HomePage() {
             Find your next<br />
             <span className="text-[var(--color-gold)]">great haircut</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[var(--color-ink-light)] sm:text-lg">
+          <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[var(--color-ink-light)] sm:text-lg">
             Listings matched to their Google Business Profiles. Hair salons and barber shops only &mdash;
             no beauty, no nails, no spa. Just hair.
           </p>
 
-          <div className="mt-12 text-left">
+          <div className="mt-6 text-left sm:mt-12">
             <MatrixSearch totalCount={total} />
           </div>
           <p className="mt-6 text-sm text-[var(--color-ink-muted)]">
@@ -161,7 +161,7 @@ export default async function HomePage() {
             {/* Best hairdressers by city */}
             <div>
               <h3 className="text-sm font-semibold text-[var(--color-ink)] uppercase tracking-wider mb-4">Best hairdressers</h3>
-              <ul className="space-y-2">
+              <ul className="space-y-2 max-sm:space-y-0">
                 {[
                   { name: 'Melbourne', slug: 'melbourne' },
                   { name: 'Sydney', slug: 'sydney' },
@@ -173,7 +173,7 @@ export default async function HomePage() {
                   { name: 'Geelong', slug: 'geelong' },
                 ].map((c) => (
                   <li key={c.slug}>
-                    <Link href={`/best-hairdresser/${c.slug}`} className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                    <Link href={`/best-hairdresser/${c.slug}`} className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                       In {c.name} &rarr;
                     </Link>
                   </li>
@@ -184,7 +184,7 @@ export default async function HomePage() {
             {/* Best barbers by city — NEW */}
             <div>
               <h3 className="text-sm font-semibold text-[var(--color-ink)] uppercase tracking-wider mb-4">Best barbers</h3>
-              <ul className="space-y-2">
+              <ul className="space-y-2 max-sm:space-y-0">
                 {[
                   { name: 'Melbourne', slug: 'melbourne' },
                   { name: 'Sydney', slug: 'sydney' },
@@ -196,7 +196,7 @@ export default async function HomePage() {
                   { name: 'Canberra', slug: 'canberra' },
                 ].map((c) => (
                   <li key={c.slug}>
-                    <Link href={`/best-barber/${c.slug}`} className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                    <Link href={`/best-barber/${c.slug}`} className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                       In {c.name} &rarr;
                     </Link>
                   </li>
@@ -207,7 +207,7 @@ export default async function HomePage() {
             {/* By service */}
             <div>
               <h3 className="text-sm font-semibold text-[var(--color-ink)] uppercase tracking-wider mb-4">By service</h3>
-              <ul className="space-y-2">
+              <ul className="space-y-2 max-sm:space-y-0">
                 {[
                   { name: 'Mobile Hairdressers', href: '/services/mobile-hairdresser' },
                   { name: 'Balayage Specialists', href: '/services/balayage-specialist' },
@@ -219,7 +219,7 @@ export default async function HomePage() {
                   { name: 'Korean Hair Salons', href: '/services/korean-hair-salon' },
                 ].map((s) => (
                   <li key={s.href}>
-                    <Link href={s.href} className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                    <Link href={s.href} className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                       {s.name} &rarr;
                     </Link>
                   </li>
@@ -230,7 +230,7 @@ export default async function HomePage() {
             {/* By state */}
             <div>
               <h3 className="text-sm font-semibold text-[var(--color-ink)] uppercase tracking-wider mb-4">By state</h3>
-              <ul className="space-y-2">
+              <ul className="space-y-2 max-sm:space-y-0">
                 {[
                   { name: 'Victoria', href: '/vic' },
                   { name: 'New South Wales', href: '/nsw' },
@@ -242,7 +242,7 @@ export default async function HomePage() {
                   { name: 'ACT', href: '/act' },
                 ].map((s) => (
                   <li key={s.href}>
-                    <Link href={s.href} className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)]">
+                    <Link href={s.href} className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-gold-dark)] max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                       {s.name} &rarr;
                     </Link>
                   </li>

@@ -35,7 +35,7 @@ export default function BrandMark({ size = 'md', href = '/', className = '' }: P
 
   if (!href) return inner;
   return (
-    <Link href={href} className="no-underline border-none outline-none focus:outline-none focus-visible:outline-none">
+    <Link href={href} className="no-underline border-none outline-none focus:outline-none focus-visible:outline-none max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
       {inner}
     </Link>
   );
