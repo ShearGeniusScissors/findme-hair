@@ -65,7 +65,7 @@ export default async function HomePage() {
             Find your next<br />
             <span className="text-[var(--color-gold)]">great haircut</span>
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[var(--color-ink-light)] sm:text-lg">
+          <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[var(--color-ink-light)] sm:mt-5 sm:text-lg">
             Listings matched to their Google Business Profiles. Hair salons and barber shops only &mdash;
             no beauty, no nails, no spa. Just hair.
           </p>
