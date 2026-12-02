@@ -128,9 +128,9 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
     <div className="border-b border-[var(--color-border)] bg-[var(--color-white)]">
       <div className="mx-auto max-w-7xl px-6 py-4">
         {/* ─── Main search row ────────────────────── */}
-        <form onSubmit={onSearch} className="flex items-center gap-3">
+        <form onSubmit={onSearch} className="flex items-center gap-3 max-sm:flex-wrap">
           {/* Search input */}
-          <div className="flex min-w-0 flex-1 items-center bg-[var(--color-white)] border border-[var(--color-border)] rounded-lg px-3 py-2 focus-within:border-[var(--color-gold)] transition-colors max-sm:min-h-11">
+          <div className="flex min-w-0 flex-1 items-center bg-[var(--color-white)] border border-[var(--color-border)] rounded-lg px-3 py-2 focus-within:border-[var(--color-gold)] transition-colors max-sm:min-h-11 max-sm:basis-full max-sm:py-0">
             <svg className="w-4 h-4 text-[var(--color-ink-muted)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
             </svg>
@@ -139,7 +139,7 @@ export default function SearchFilters({ regions, suburbs, totalCount }: Props) {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search suburb or salon..."
-              className="min-w-0 flex-1 bg-transparent text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:outline-none px-3 py-0.5"
+              className="min-w-0 flex-1 bg-transparent text-sm max-sm:min-h-11 text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:outline-none px-3 py-0.5"
             />
           </div>
 

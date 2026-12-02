@@ -274,7 +274,7 @@ export default async function HomePage() {
             </Link>
             <Link
               href="/for-salons"
-              className="text-sm font-medium text-neutral-400 hover:text-[var(--color-white)] transition-colors"
+              className="text-sm font-medium text-neutral-400 hover:text-[var(--color-white)] transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
             >
               Learn more &rarr;
             </Link>
