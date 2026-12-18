@@ -1,7 +1,7 @@
 /**
  * ShearGeniusBadge — appears at the bottom of salon listing pages in SG service
  * territories. Visit dates are passed only where the van actually goes — Victoria and Tasmania
- * in full, and in SA only the Mount Gambier corner. Provides a dofollow backlink to sheargenius.com.au.
+ * in full. Provides a dofollow backlink to sheargenius.com.au.
  *
  * Only the word "ShearGenius" is the link (Matt, 6 Nov); the wording "Professional scissors by
  * ShearGenius" stays. UTM: lib/outbound (utm_campaign=salon, utm_content=sg-badge), 19 Nov 2026.

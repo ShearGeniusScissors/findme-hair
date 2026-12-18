@@ -247,7 +247,7 @@ export default async function ForSalonsPage() {
                 >
                   ShearGenius
                 </a>{' '}
-                sharpens on the road across Victoria and Tasmania, plus Mount Gambier and Millicent.
+                sharpens on the road across Victoria and Tasmania.
               </p>
             </div>
             <div className="card p-6">
