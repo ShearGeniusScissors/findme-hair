@@ -72,15 +72,6 @@ const openByDay = [
 ];
 const openSevenDays = 2805;
 
-// Latest in-person result per listing, 9 April to 4 November 2026.
-const inPerson = {
-  checked: 1133,
-  open: 948,
-  closed: 185,
-  byState: { VIC: 830, TAS: 261, SA: 36, NSW: 6 },
-  closedByState: { VIC: 120, TAS: 58 },
-};
-
 const topSuburbs = [
   { suburb: "Adelaide", state: "SA", count: 56 },
   { suburb: "Perth", state: "WA", count: 54 },
@@ -141,7 +132,7 @@ export default function StateOfHairIndustry2026() {
               "@id": path + "#article",
               headline: "State of the Australian Hair Industry 2026",
               alternativeHeadline:
-                "Hair salons and barbers per resident, barber share, Google-rating benchmarks, opening hours and in-person checks across all 8 Australian states and territories",
+                "Hair salons and barbers per resident, barber share, Google-rating benchmarks, opening hours across all 8 Australian states and territories",
               url: path,
               datePublished,
               dateModified,
@@ -165,7 +156,7 @@ export default function StateOfHairIndustry2026() {
               "@type": "Dataset",
               "@id": path + "#dataset",
               name: "findme.hair Australian Hair Industry Snapshot 2026",
-              description: `Aggregate counts from ${fmt(total)} active hair salon and barber listings on findme.hair as at ${dateModified}. Google Business Profile ratings, review counts and opening hours as last synced (April to June 2026); in-person check results from April to November 2026; population from the ABS estimated resident population at 31 March 2026.`,
+              description: `Aggregate counts from ${fmt(total)} active hair salon and barber listings on findme.hair as at ${dateModified}. Google Business Profile ratings, review counts and opening hours as last synced (April to June 2026); population from the ABS estimated resident population at 31 March 2026.`,
               url: path,
               datePublished,
               dateModified,
@@ -183,7 +174,6 @@ export default function StateOfHairIndustry2026() {
                 "Google rating and review count distribution",
                 "Opening days from published hours",
                 "Website on record",
-                "In-person check results (open or closed)",
               ],
             },
             {
@@ -239,9 +229,6 @@ export default function StateOfHairIndustry2026() {
               findme.hair lists {fmt(total)} hair salons and barbers, about one for every {fmt(residentsPerListing)} Australians ({per10k(total, ausErpThousands)} per 10,000 residents).
             </li>
             <li>
-              Of the {fmt(inPerson.checked)} salons and barbers checked in person between April and November 2026, {fmt(inPerson.closed)} ({pct(inPerson.closed, inPerson.checked)}%) had closed.
-            </li>
-            <li>
               Almost half of the hair businesses with a perfect 5.0 Google rating ({fmt(national.fiveStarUnder20Reviews)} of {fmt(totalFiveStar)}) have fewer than 20 reviews.
             </li>
             <li>
@@ -266,7 +253,6 @@ export default function StateOfHairIndustry2026() {
             <Stat label="Per 10,000 residents" value={per10k(total, ausErpThousands)} />
             <Stat label="Median Google rating" value={national.medianRating.toFixed(1)} />
             <Stat label="Publish opening hours" value={`${pct(totalWithHours, total)}%`} />
-            <Stat label="Checked in person" value={fmt(inPerson.checked)} />
           </div>
           <p className="mt-5 text-sm text-[var(--color-ink-light)]">
             Of the {fmt(total)} listings, {fmt(totalGoogleMatched)} ({pct(totalGoogleMatched, total)}%) are matched to their Google Business Profiles. Google ratings, review counts and opening hours are as at our last Google sync (April to June 2026). No chain dominates: the largest we can identify by name or website has {fmt(national.largestChainListings)} listings, {((national.largestChainListings / total) * 100).toFixed(1)}% of the total.
@@ -356,16 +342,11 @@ export default function StateOfHairIndustry2026() {
           <h2 className="text-xl text-[var(--color-ink)] mb-4" style={{ fontFamily: "var(--font-serif)" }}>
             Checked in person
           </h2>
-          <div className="grid grid-cols-3 gap-4 text-sm mb-5">
-            <Stat label="Listings checked in person" value={fmt(inPerson.checked)} />
-            <Stat label="Open and trading" value={fmt(inPerson.open)} />
-            <Stat label="Found closed" value={fmt(inPerson.closed)} />
-          </div>
           <p className="text-sm text-[var(--color-ink-light)] leading-relaxed">
-            Salons are visited in person on the road, and each visit records whether the salon is open and trading. Between April and November 2026, {fmt(inPerson.checked)} salons and barbers were checked in person. At the latest visit, {fmt(inPerson.open)} ({pct(inPerson.open, inPerson.checked)}%) were open and trading and {fmt(inPerson.closed)} ({pct(inPerson.closed, inPerson.checked)}%) had closed: {pct(inPerson.closedByState.VIC, inPerson.byState.VIC)}% in Victoria and {pct(inPerson.closedByState.TAS, inPerson.byState.TAS)}% in Tasmania.
+            Salons are visited in person on the road, and each visit records whether the salon is open and trading.
           </p>
           <p className="mt-3 text-sm text-[var(--color-ink-light)] leading-relaxed">
-            This is not an industry closure rate. It shows how often a listed salon was no longer there when someone actually walked in, which is why we check in person. Salons found closed are never named.
+            A visit shows whether a listed salon is still there when someone actually walks in, which is why we check in person. Salons found closed are never named.
           </p>
         </section>
 
