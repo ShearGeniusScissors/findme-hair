@@ -243,9 +243,8 @@ export default async function SuburbDirectoryPage({
           )}
           {inPerson.count > 0 && inPerson.latest && (
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--color-ink-light)]">
-              <strong>Checked in person:</strong> {inPerson.count} of these{' '}
-              {inPerson.count === 1 ? 'salon has' : 'salons have'} been checked in person and found open and
-              trading, most recently in{' '}
+              <strong>Checked in person:</strong> salons in {readable} are checked on the road, most
+              recently in{' '}
               {new Date(inPerson.latest).toLocaleDateString('en-AU', { month: 'long', year: 'numeric', timeZone: 'Australia/Melbourne' })}.
             </p>
           )}
